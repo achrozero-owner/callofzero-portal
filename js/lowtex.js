@@ -1,25 +1,118 @@
-const requestForm=document.getElementById("request-form");
-const statusForm=document.getElementById("status-form");
-const requestMsg=document.getElementById("request-message");
-const statusMsg=document.getElementById("status-message");
-requestForm.addEventListener("submit",async e=>{
-  e.preventDefault(); requestMsg.className="message"; requestMsg.textContent="Submitting…";
-  const username=document.getElementById("username").value.trim();
-  try{
-    const r=await fetch("/api/requests",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({username})});
-    const d=await r.json(); if(!r.ok) throw new Error(d.error||"Request failed.");
-    requestMsg.className="message success";
-    requestMsg.innerHTML=`Request submitted. Save these details somewhere safe:<br><b>Request ID:</b> ${escapeHtml(d.request_id)}<br><b>Tracking code:</b> ${escapeHtml(d.lookup_code)}<br>Status: PENDING`;
-    requestForm.reset();
-  }catch(err){requestMsg.className="message error";requestMsg.textContent=err.message}
+const requestForm = document.getElementById("request-form");
+const requestMessage = document.getElementById("request-message");
+const usernameInput = document.getElementById("username");
+
+const STORAGE_KEY = "coz_lowtex_request_v1";
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  }[char]));
+}
+
+function displayStatus(username, status, note = "") {
+  const normalized = String(status || "pending").toLowerCase();
+  const label = normalized === "rejected" ? "DENIED" : normalized.toUpperCase();
+  const statusClass = normalized === "approved"
+    ? "approved"
+    : normalized === "rejected"
+      ? "denied"
+      : "pending";
+
+  requestMessage.className = "request-result visible";
+  requestMessage.innerHTML = `
+    <div class="result-username">${escapeHtml(username)}</div>
+    <div class="result-status ${statusClass}">
+      <span>Status:</span> ${label}
+    </div>
+    ${note ? `<p class="result-note">${escapeHtml(note)}</p>` : ""}
+  `;
+}
+
+function displayMessage(message, type = "info") {
+  requestMessage.className = `request-result visible ${type}`;
+  requestMessage.textContent = message;
+}
+
+async function checkSavedRequest() {
+  let saved;
+
+  try {
+    saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+  } catch {
+    localStorage.removeItem(STORAGE_KEY);
+    return;
+  }
+
+  if (!saved || !saved.requestId || !saved.lookupCode || !saved.username) return;
+
+  usernameInput.value = saved.username;
+  displayStatus(saved.username, saved.status || "pending");
+
+  try {
+    const response = await fetch("/api/requests", {
+      method: "GET",
+      headers: {
+        "x-request-id": saved.requestId,
+        "x-lookup-code": saved.lookupCode
+      },
+      cache: "no-store"
+    });
+
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || "Unable to refresh request status.");
+
+    saved.status = data.status;
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+    displayStatus(data.username || saved.username, data.status, data.note || "");
+  } catch (error) {
+    displayMessage(
+      "Your saved request could not be refreshed right now. Your saved details are still on this device.",
+      "info"
+    );
+  }
+}
+
+requestForm.addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const username = usernameInput.value.trim();
+  if (!username) return;
+
+  const submitButton = requestForm.querySelector("button[type='submit']");
+  submitButton.disabled = true;
+  submitButton.textContent = "SUBMITTING...";
+  displayMessage("Submitting your request...", "info");
+
+  try {
+    const response = await fetch("/api/requests", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ username })
+    });
+
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || "Request failed.");
+
+    const saved = {
+      username,
+      requestId: data.request_id,
+      lookupCode: data.lookup_code,
+      status: "pending"
+    };
+
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+    displayStatus(username, "pending");
+  } catch (error) {
+    displayMessage(error.message || "Request failed. Please try again.", "error");
+  } finally {
+    submitButton.disabled = false;
+    submitButton.textContent = "SUBMIT REQUEST";
+  }
 });
-statusForm.addEventListener("submit",async e=>{
-  e.preventDefault(); statusMsg.className="message"; statusMsg.textContent="Checking…";
-  const id=document.getElementById("request-id").value.trim(), code=document.getElementById("lookup-code").value.trim();
-  try{
-    const r=await fetch("/api/requests",{method:"GET",headers:{"x-request-id":id,"x-lookup-code":code}});
-    const d=await r.json(); if(!r.ok) throw new Error(d.error||"Could not find that request.");
-    statusMsg.className="message success"; statusMsg.textContent=`${d.username}: ${d.status.toUpperCase()}${d.note?" — "+d.note:""}`;
-  }catch(err){statusMsg.className="message error";statusMsg.textContent=err.message}
-});
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+
+checkSavedRequest();
