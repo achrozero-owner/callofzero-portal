@@ -1,8 +1,61 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#080d16"><title>LowTex Access — Call Of Zero</title><link rel="stylesheet" href="/css/style.css"></head>
-<body><header class="topbar"><a class="brand" href="/"><span class="brand-mark">CZ</span><span>CALL OF ZERO<small>GAME PORTAL</small></span></a><nav><a href="/">Home</a><a href="/login.html">Staff Login</a></nav></header>
-<main class="narrow-page"><div class="eyebrow">PLAYER ACCESS</div><h1>LOWTEX <span>REQUEST</span></h1><p class="lead">Enter your exact in-game username. Save the tracking code shown after submitting so you can check your request later.</p>
-<section class="panel"><form id="request-form"><label for="username">In-game username</label><input id="username" name="username" maxlength="32" autocomplete="off" required placeholder="Your exact game username"><button class="button primary full" type="submit">Submit Request</button><p id="request-message" class="message" role="status"></p></form></section>
-<section class="panel"><h2>Check request status</h2><form id="status-form"><label for="request-id">Request ID</label><input id="request-id" required placeholder="Paste your request ID"><label for="lookup-code">Tracking code</label><input id="lookup-code" required placeholder="Paste your tracking code"><button class="button ghost full" type="submit">Check Status</button><p id="status-message" class="message" role="status"></p></form></section>
-<p class="muted small">Submitting a request does not guarantee approval. Do not share your tracking code with other players.</p></main>
-<footer>CALL OF ZERO <span>Community Game Portal</span></footer><script src="/config.js"></script><script type="module" src="/js/lowtex.js"></script></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d16">
+  <title>LowTex Graphics — Call Of Zero</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/coz-chip.svg">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="portal-page lowtex-page">
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Call Of Zero home">
+      <span class="brand-mark" aria-hidden="true"><img src="/assets/coz-chip.svg" alt=""></span>
+      <span class="brand-name">CALL OF ZERO</span>
+    </a>
+    <nav class="top-actions" aria-label="Staff">
+      <a class="staff-link" href="/login.html">Staff Login</a>
+    </nav>
+  </header>
+
+  <main class="lowtex-main">
+    <section class="request-panel">
+      <div class="request-heading">
+        <span class="section-kicker">LOWTEX GRAPHICS</span>
+        <h1>REQUEST <span>ACCESS</span></h1>
+      </div>
+
+      <form id="request-form" class="request-form">
+        <label class="field-title" for="username">Call Of Zero Username</label>
+        <input id="username" name="username" maxlength="32" autocomplete="off"
+          required placeholder="Enter your exact username">
+        <button class="submit-button" type="submit">SUBMIT REQUEST</button>
+        <div id="request-message" class="request-result" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+  </main>
+
+  <nav class="floating-tabs" aria-label="Main navigation">
+    <a class="dock-item" href="/#downloads" aria-label="APK Downloads" title="APK Downloads">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 3v11m0 0 4-4m-4 4-4-4M4 17v3h16v-3" />
+      </svg>
+    </a>
+    <a class="dock-item dock-home" href="/" aria-label="Home" title="Home">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1V10Z" />
+      </svg>
+    </a>
+    <a class="dock-item active" href="/lowtex.html" aria-label="LowTex Graphics" title="LowTex Graphics" aria-current="page">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="m12 3 9 5-9 5-9-5 9-5Z" />
+        <path d="m3 12 9 5 9-5M3 16l9 5 9-5" />
+      </svg>
+    </a>
+  </nav>
+
+  <script src="/config.js"></script>
+  <script type="module" src="/js/lowtex.js"></script>
+</body>
+</html>
