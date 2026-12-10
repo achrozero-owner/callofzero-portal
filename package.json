@@ -1,0 +1,10 @@
+{
+  "name": "callofzero-portal",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@netlify/functions": "^3.1.10",
+    "@supabase/supabase-js": "^2.57.0"
+  }
+}
