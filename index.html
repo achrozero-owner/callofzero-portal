@@ -1,28 +1,64 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080d16"><title>Call Of Zero — Game Portal</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d16">
+  <title>Call Of Zero</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/coz-chip.svg">
   <link rel="stylesheet" href="/css/style.css">
 </head>
-<body>
-<header class="topbar"><a class="brand" href="/"><span class="brand-mark">CZ</span><span>CALL OF ZERO<small>GAME PORTAL</small></span></a><nav><a href="#downloads">Downloads</a><a href="/lowtex.html">LowTex Access</a><a class="nav-admin" href="/login.html">Staff Login</a></nav></header>
-<main>
-  <section class="hero">
-    <div class="eyebrow">OFFICIAL COMMUNITY PORTAL</div>
-    <h1>ENTER THE<br><span>CALL OF ZERO</span></h1>
-    <p>Get the latest official game release and request access to the LowTex graphics update.</p>
-    <div class="hero-actions"><a class="button primary" href="#downloads">Explore Downloads</a><a class="button ghost" href="/lowtex.html">Request LowTex</a></div>
-  </section>
-  <section id="downloads" class="section">
-    <div class="section-heading"><div><div class="eyebrow">GAME RELEASE</div><h2>Latest Downloads</h2></div><span class="pill">OFFICIAL</span></div>
+<body class="portal-page home-page">
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Call Of Zero home">
+      <span class="brand-mark" aria-hidden="true"><img src="/assets/coz-chip.svg" alt=""></span>
+      <span class="brand-name">CALL OF ZERO</span>
+    </a>
+    <nav class="top-actions" aria-label="Staff">
+      <a class="staff-link" href="/login.html">Staff Login</a>
+    </nav>
+  </header>
+
+  <main id="home" class="home-main" aria-label="Home">
+    <div class="home-emblem" aria-hidden="true"><img src="/assets/coz-chip.svg" alt=""></div>
+  </main>
+
+  <section id="downloads" class="downloads-section" aria-label="APK Downloads">
+    <div class="downloads-heading">
+      <span class="section-kicker">OFFICIAL RELEASE</span>
+      <h1>APK <span>DOWNLOADS</span></h1>
+    </div>
     <article class="download-card">
-      <div class="file-icon">APK</div><div class="file-info"><h3>Call Of Zero</h3><p id="game-version">Latest version</p><span class="muted">Android installer</span></div>
-      <a id="apk-link" class="button primary disabled" href="#" aria-disabled="true">Not configured</a>
+      <div class="apk-symbol" aria-hidden="true">APK</div>
+      <div class="download-info">
+        <h2>Call Of Zero</h2>
+        <p id="game-version">Latest version</p>
+        <span>Android installer</span>
+      </div>
+      <a id="apk-link" class="download-button disabled" href="#" aria-disabled="true">NOT CONFIGURED</a>
     </article>
   </section>
-  <section class="section lowtex-promo"><div><div class="eyebrow">GRAPHICS ACCESS</div><h2>LowTex Graphics</h2><p>Submit your in-game username. A moderator will review your request. Approved usernames are synchronized with the existing GitHub <code>graphics.json</code> file.</p><a class="button primary" href="/lowtex.html">Request Access</a></div><div class="promo-symbol">LOW<br>TEX</div></section>
-</main>
-<footer>CALL OF ZERO <span>Community Game Portal</span></footer>
-<script src="/config.js"></script><script type="module" src="/js/main.js"></script>
-</body></html>
+
+  <nav class="floating-tabs" aria-label="Main navigation">
+    <a class="dock-item" href="/#downloads" aria-label="APK Downloads" title="APK Downloads">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 3v11m0 0 4-4m-4 4-4-4M4 17v3h16v-3" />
+      </svg>
+    </a>
+    <a class="dock-item dock-home active" href="/" aria-label="Home" title="Home" aria-current="page">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1V10Z" />
+      </svg>
+    </a>
+    <a class="dock-item" href="/lowtex.html" aria-label="LowTex Graphics" title="LowTex Graphics">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="m12 3 9 5-9 5-9-5 9-5Z" />
+        <path d="m3 12 9 5 9-5M3 16l9 5 9-5" />
+      </svg>
+    </a>
+  </nav>
+
+  <script src="/config.js"></script>
+  <script type="module" src="/js/main.js"></script>
+</body>
+</html>
